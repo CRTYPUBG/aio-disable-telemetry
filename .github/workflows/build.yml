@@ -1,0 +1,21 @@
+name: build
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '8.0.x' }
+      - name: Publish
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+      - name: SHA256
+        shell: pwsh
+        run: Get-FileHash out/AIO-Disable-Telemetry.exe -Algorithm SHA256 | Format-List | Out-File out/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: AIO-Disable-Telemetry, path: out/AIO-Disable-Telemetry.exe }
+      - uses: actions/upload-artifact@v4
+        with: { name: SHA256, path: out/SHA256.txt }

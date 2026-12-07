@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+	<ApplicationIcon>icon.ico</ApplicationIcon>
+    <Nullable>enable</Nullable>
+    <AssemblyName>AIO-Disable-Telemetry</AssemblyName>
+    <RootNamespace>AioDisableTelemetry</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.1.0</Version>
+    <Company>CRTY DEV</Company>
+    <Product>AIO Disable Telemetry</Product>
+    <Description>Open-source Windows telemetry reducer with full restore</Description>
+    <Copyright>CRTY DEV</Copyright>
+    <!-- No packer, no obfuscation, no trimming: keeps AV heuristics calm and the build reproducible. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+</Project>
