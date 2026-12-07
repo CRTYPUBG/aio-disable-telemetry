@@ -3,11 +3,11 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
-	<ApplicationIcon>icon.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
     <AssemblyName>AIO-Disable-Telemetry</AssemblyName>
     <RootNamespace>AioDisableTelemetry</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
     <Version>0.1.0</Version>
     <Company>CRTY DEV</Company>
     <Product>AIO Disable Telemetry</Product>
@@ -20,5 +20,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="8.0.0" />
   </ItemGroup>
 </Project>
