@@ -139,6 +139,12 @@ static class Program
     static readonly string StateFile = Path.Combine(Root, "backup.json");
     static readonly string HostsFile = Path.Combine(Environment.SystemDirectory, @"drivers\etc\hosts");
 
+    static string Ver =>
+        (System.Reflection.Assembly.GetExecutingAssembly()
+            .GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false)
+            .FirstOrDefault() as System.Reflection.AssemblyInformationalVersionAttribute)
+            ?.InformationalVersion?.Split('+')[0] ?? "?";
+
     static void Info(string m) { Console.ForegroundColor = ConsoleColor.Green; Console.WriteLine("[+] " + m); Console.ResetColor(); }
     static void Warn(string m) { Console.ForegroundColor = ConsoleColor.Yellow; Console.WriteLine("[!] " + m); Console.ResetColor(); }
 
@@ -150,6 +156,7 @@ static class Program
 
     static int Main(string[] args)
     {
+        if (args.Contains("--version")) { Console.WriteLine($"AIO Disable Telemetry {Ver}"); return 0; }
         if (!IsAdmin()) { Warn("Yonetici olarak calistirilmali."); return 1; }
         bool aggressive = args.Contains("--aggressive");
         bool hosts = args.Contains("--hosts");
@@ -172,7 +179,7 @@ static class Program
     {
         while (true)
         {
-            Console.WriteLine("\nAIO Disable Telemetry v0.1 (CRTY DEV)");
+            Console.WriteLine($"\nAIO Disable Telemetry v{Ver} (CRTY DEV)");
             Console.WriteLine(" 1) Uygula (registry + servis + gorev)");
             Console.WriteLine(" 2) Uygula + hosts engeli");
             Console.WriteLine(" 3) Agresif (hosts + settings-win + OneSettings)");

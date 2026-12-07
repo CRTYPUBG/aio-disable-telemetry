@@ -3,6 +3,8 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-latest
@@ -10,12 +12,26 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '8.0.x' }
+      - name: Version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') { $v = $env:GITHUB_REF_NAME.TrimStart('v') } else { $v = '0.0.0-dev' }
+          "version=$v" >> $env:GITHUB_OUTPUT
       - name: Publish
-        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o out
+        run: dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:Version=${{ steps.ver.outputs.version }} -o out
       - name: SHA256
         shell: pwsh
-        run: Get-FileHash out/AIO-Disable-Telemetry.exe -Algorithm SHA256 | Format-List | Out-File out/SHA256.txt
+        run: |
+          $h = (Get-FileHash out/AIO-Disable-Telemetry.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  AIO-Disable-Telemetry.exe" | Out-File -Encoding ascii out/SHA256.txt
       - uses: actions/upload-artifact@v4
         with: { name: AIO-Disable-Telemetry, path: out/AIO-Disable-Telemetry.exe }
       - uses: actions/upload-artifact@v4
         with: { name: SHA256, path: out/SHA256.txt }
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create $env:GITHUB_REF_NAME out/AIO-Disable-Telemetry.exe out/SHA256.txt --generate-notes --title $env:GITHUB_REF_NAME
