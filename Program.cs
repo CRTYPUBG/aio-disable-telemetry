@@ -175,27 +175,44 @@ static class Program
         catch (Exception ex) { Warn("Hata: " + ex.Message); return 2; }
     }
 
+    static void Pause() { Console.Write("\nDevam icin Enter..."); Console.ReadLine(); }
+
     static void Menu()
     {
         while (true)
         {
-            Console.WriteLine($"\nAIO Disable Telemetry v{Ver} (CRTY DEV)");
-            Console.WriteLine(" 1) Uygula (registry + servis + gorev)");
+            try { Console.Clear(); } catch { }
+            Console.ForegroundColor = ConsoleColor.Cyan;
+            Console.WriteLine($"AIO Disable Telemetry v{Ver} (CRTY DEV)");
+            Console.ResetColor();
+            Console.WriteLine("----------------------------------------");
+            Console.WriteLine(" 1) Uygula (registry + servis + gorev)   [onerilen]");
             Console.WriteLine(" 2) Uygula + hosts engeli");
             Console.WriteLine(" 3) Agresif (hosts + settings-win + OneSettings)");
             Console.WriteLine(" 4) Durum");
             Console.WriteLine(" 5) Geri al");
             Console.WriteLine(" 0) Cik");
-            Console.Write("Secim: ");
-            switch (Console.ReadLine()?.Trim())
+            Console.Write("\nSecim: ");
+            var choice = Console.ReadLine();
+            if (choice == null) return;          // girdi kapandi
+            choice = choice.Trim();
+            if (choice.Length == 0) continue;    // bos Enter: menuyu tekrar ciz
+            Console.WriteLine();
+            try
             {
-                case "1": Apply(false, false, false); break;
-                case "2": Apply(false, true, false); break;
-                case "3": Apply(true, true, false); break;
-                case "4": Status(); break;
-                case "5": Restore(); break;
-                case "0": return;
+                switch (choice)
+                {
+                    case "1": Apply(false, false, false); break;
+                    case "2": Apply(false, true, false); break;
+                    case "3": Apply(true, true, false); break;
+                    case "4": Status(); break;
+                    case "5": Restore(); break;
+                    case "0": return;
+                    default: Warn("Gecersiz secim."); break;
+                }
             }
+            catch (Exception ex) { Warn("Hata: " + ex.Message); }
+            Pause();                              // sonucu oku, sonra menuye don
         }
     }
 
